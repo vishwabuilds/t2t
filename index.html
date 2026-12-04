@@ -101,6 +101,12 @@ label input,label select,label textarea{border:1px solid var(--line);border-radi
 .dp .rr{padding:8px 0;align-items:center}.dp .rr .t:hover{text-decoration:underline}
 .chk.on{background:var(--violet)}
 .dp .chk{margin-top:0}
+.dp .rr{align-items:flex-start}
+.dp .rr .chk{margin-top:2px}
+.dp .rb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.dp .rb .t{flex:none}
+.dp .rb .meta{margin-top:0}
+.dp .rb .chip.pj{max-width:100%;overflow-wrap:anywhere}
 .ddin{border:2px solid var(--ink);border-radius:8px;padding:9px 12px;font-size:15px}
 .ev,.cell{user-select:none}
 @media(max-width:900px){
@@ -321,7 +327,7 @@ function renderDay(){
  const l=S.items.filter(i=>i.due===dayS&&i.col!=='notes').sort((a,b)=>((a.col==='done')-(b.col==='done'))||(!!b.star-!!a.star)),n=l.filter(i=>i.col==='done').length;
  $('#dd-title').textContent=new Date(dayS+'T00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
  $('#dd-sub').textContent=l.length?`${l.length-n} open, ${n} done`:'Nothing scheduled yet.';
- $('#dd-list').innerHTML=l.map(i=>{const p=proj(i.project),c=pcol(i.project);return `<div class="rr"><button class="chk ${i.col==='done'?'on':''}" data-dc="${i.id}" aria-label="Toggle done"></button><span class="t" data-de="${i.id}" style="${i.col==='done'?'text-decoration:line-through;color:var(--violet)':''}">${i.star?'★ ':''}${esc(i.text)}</span>${p?`<span class="chip pj" style="background:${c}">${esc(p.name)}</span>`:''}<span class="chip">${COLS.find(x=>x[0]===i.col)[1]}</span></div>`}).join('');
+ $('#dd-list').innerHTML=l.map(i=>{const p=proj(i.project),c=pcol(i.project);return `<div class="rr"><button class="chk ${i.col==='done'?'on':''}" data-dc="${i.id}" aria-label="Toggle done"></button><div class="rb"><span class="t" data-de="${i.id}" style="${i.col==='done'?'text-decoration:line-through;color:var(--violet)':''}">${i.star?'★ ':''}${esc(i.text)}</span><div class="meta">${p?`<span class="chip pj" style="background:${c}">${esc(p.name)}</span>`:''}<span class="chip">${COLS.find(x=>x[0]===i.col)[1]}</span></div></div></div>`}).join('');
 }
 ddlg.addEventListener('click',e=>{
  if(e.target===ddlg||e.target.id==='dd-close')return ddlg.close();
